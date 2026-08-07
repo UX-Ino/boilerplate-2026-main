@@ -40,7 +40,5 @@ src/**/*.map
 /src/assets/js/ui/utils/index.cjs
 
 # Claude Code
-.claude/
-.gemini/
 tmpclaude-*
 figma-export
