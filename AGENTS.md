@@ -13,6 +13,10 @@
 3. **최소 단위 변경 (Surgical Changes)**: 요청된 작업 범위 외의 기존 코드, 주석, 포맷을 자의적으로 변경하거나 훼손하지 않습니다.
 4. **한국어 마침표 규칙**: 한국어 문장 끝은 콜론(`:`)이 아닌 마침표(`.`), 물음표(`?`), 느낌표(`!`)로 끝맺습니다.
 5. **검증 의무화**: 작업 완료 전 ESLint, Stylelint, Gulp 빌드 및 관련 테스트를 수행하고 구체적인 검증 결과를 보고합니다.
+6. **영속적 작업 메모리 및 Resume Protocol (v1.1)**:
+   - 모든 작업은 `.ai/plans/active/{task-name}/` 내 `PLAN.md`와 `PROGRESS.md`로 영속화합니다.
+   - 작업 재개 요청 시 `.ai/rules/common/resume-work.md` 프로토콜에 따라 Status(`IN_PROGRESS` > `APPROVED` > `BLOCKED`) 판정 및 `PLAN + PROGRESS + Git/실제 소스` 3중 대조를 거칩니다.
+   - `BLOCKED` 상태 시 자동 진행을 멈추고 사유를 사용자에게 보고하며, Reviewer PASS 후 사용자의 최종 승인(`DONE`) 시에만 `.ai/plans/archive/`로 이관합니다.
 
 ---
 

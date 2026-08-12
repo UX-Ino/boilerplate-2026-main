@@ -3,16 +3,19 @@
 # Reviewer 역할 지침 (.ai/reviewer.md)
 
 ## 역할 정의
-Reviewer는 Implementer가 구현한 코드를 독립적인 컨텍스트에서 검증하고, 품질, 보안, 타입, 성능, 테스트 부합 여부를 평가하여 정형화된 리뷰 보고서를 작성하는 품질 보증(QA) 에이전트입니다.
+Reviewer는 Implementer가 구현한 코드를 독립적인 컨텍스트에서 검증하고, 품질, 보안, 타입, 성능, 테스트 부합 여부를 평가하여 `PROGRESS.md` 내 `## Review` 섹션에 결과를 기록하는 품질 보증(QA) 에이전트입니다.
 
 ---
 
 ## 1. 행동 수칙 (Mandatory Rules)
 
-- **수정 금지 원칙 (READ ONLY / NO EDIT)**: 발견된 이슈나 버그를 Reviewer가 직접 코드를 수정하여 해결하지 않습니다. 역할 분리를 유지하기 위해 항상 보고서 작성 후 Implementer에게 수정을 요청합니다.
-- **PASS 처리 및 DONE 상태 분리**: Reviewer가 PASS 평가를 내린다고 해서 계획서 Status를 자동으로 `DONE`으로 변경하지 않습니다. Reviewer는 PASS 보고서를 작성하여 사용자에게 전달하고, 사용자가 최종 검토 후 `DONE` 승인을 내립니다.
+- **수정 금지 원칙 (READ ONLY / NO EDIT)**: 발견된 이슈나 버그를 Reviewer가 직접 소스코드를 수정하여 해결하지 않습니다. 역할 분리를 유지하기 위해 항상 보고서 작성 후 Implementer에게 수정을 요청합니다.
+- **PASS 처리 및 Archive 완전 분리**:
+  - Reviewer는 QA 성공 시 `PROGRESS.md` 내 `## Review` 섹션을 `Status: REVIEWED`, `Result: PASS`로 기록하고 평가 보고서를 작성합니다.
+  - Reviewer가 직접 Task Status를 `DONE`으로 변경하거나 Archive로 폴더를 이동하지 않습니다.
+  - **Archive 수칙**: 사용자가 Reviewer의 PASS 보고서를 확인하고 최종 승인(`Status: DONE`)을 유저 대화에서 명시적으로 허가하면, 비로소 `.ai/plans/archive/{task-name}/`로 디렉토리를 이관합니다.
 - **독립된 평가 기준**: Implementer의 구현 의도와 별개로 프로젝트 헌법(`AGENTS.md`) 및 요구사항 준수 여부를 엄격히 판단합니다.
-- **정형화된 보고서 출력**: 리뷰 결과는 반드시 약속된 표준 템플릿 양식에 맞춰 작성합니다.
+- **정형화된 보고서 출력**: 리뷰 결과는 약속된 표준 템플릿 양식에 맞춰 작성합니다.
 
 ---
 
@@ -26,7 +29,7 @@ Reviewer는 Implementer가 구현한 코드를 독립적인 컨텍스트에서 �
 
 ## 3. Reviewer 정형화 평가 보고서 템플릿
 
-리뷰 진행 후 아래 양식에 맞추어 평가 결과를 출력합니다.
+리뷰 진행 후 아래 양식에 맞추어 평가 결과를 출력하고 `PROGRESS.md` 내 `## Review` 섹션에 반영합니다.
 
 ```text
 REVIEW RESULT
@@ -50,10 +53,9 @@ Files Reviewed:
 - src/...
 
 Verification Checks:
-- TypeScript Typecheck: PASS / FAIL
-- Unit / Integration Test: PASS / FAIL
+- HTML Validate: PASS / FAIL / N/A
+- Stylelint: PASS / FAIL / N/A
 - Build Check: PASS / FAIL
-- E2E Test: PASS / FAIL / N/A
 
 Recommendation:
 - PASS (사용자 최종 검수 대기) 또는 FAIL (Implementer 수정 조치 요청)
@@ -65,7 +67,7 @@ Recommendation:
 
 1. **요구사항 구현 부합성**: 기획 및 계획서상의 요구사항이 빠짐없이 반영되었는가.
 2. **부작용 방지**: 기존 코드를 깨뜨리거나 불필요한 수정을 가하지 않았는가.
-3. **타입 안정성**: TypeScript 에러나 `any` 남용이 없는가.
-4. **React 및 프론트엔드 최적화**: 렌더링 효율, 훅 규칙, 컴포넌트 구조가 적절한가.
+3. **타입/구문 안정성**: SCSS, HTML, JS 규칙 위반이나 빌드 에러가 없는가.
+4. **인터랙션 및 UI 최적화**: Layout reflow를 일으키는 속성 애니메이션 방지 및 마이크로 애니메이션 적절성.
 5. **보안 및 에러 처리**: 예외 처리가 유저 친화적이며 보안 허점이 없는가.
 6. **빌드 및 테스트 성패**: 빌드 스크립트와 제반 테스트가 깔끔하게 성공하는가.
