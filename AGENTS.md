@@ -75,3 +75,19 @@
   - `npm run checkhtml` (HTML Validate 검증)
   - `npm run build` (Gulp 빌드 검증)
 - 빌드 오류나 린트 에러 발생 시 원인 로그를 확인하고 수정한 뒤 완료 처리합니다.
+
+## 4. 프로젝트 고유 Web 컨벤션
+
+웹/퍼블리싱 작업에서는 `.ai/rules/web/project-conventions.md`를 확인합니다.
+
+프로젝트의 실제 실행 설정이 문서와 다를 경우 다음 설정을 source of truth로 사용합니다.
+
+- `.prettierrc`
+- `eslint.config.cjs`
+- `.stylelintrc`
+- `.htmlvalidate.json`
+- `package.json`
+- 기존 `src/` 코드와 `gulp/` 설정
+
+문서와 실행 설정이 충돌하면 추측하지 말고 실제 설정을 확인합니다.
+

@@ -12,3 +12,5 @@
 3. **Implementer의 테스트 작성 유연화**: 단순 텍스트/스타일 변경 시 매번 테스트 파일 신규 생성을 오버킬로 지정하고, 작업 위험도에 맞춰 선택적 추가/갱신하도록 완화.
 4. **React Hooks 의존성 및 Lint 정책 명확화**: `react/hooks.md`에서 신규 코드의 의존성 해결을 도모하되 기존 프로젝트 lint/CI 정책을 최우선으로 따르도록 가이드를 정립함.
 5. **OS 임시 메타데이터 정리**: `.DS_Store` 및 `__MACOSX` 등 비본질적 시스템 파일을 완전 청소하여 순수 Lean 템플릿 환경으로 구성.
+6. **웹 SCSS 단위 및 REM mixin 적용 분리**: `coding-style.md`에서는 상대 단위 원칙을 다루고 `project-conventions.md`에서는 프로젝트 고유 `@include rem(...)` 사용 패턴을 명확히 명시. 불필요한 `mobile-first` 제약 문구를 제외하여 프로젝트 고유 SCSS mixin 패턴 준수에 집중함.
+
